@@ -19,7 +19,7 @@ export default function Home() {
   const remaining = state.engineUntil ? Math.max(0, Math.ceil((state.engineUntil - now) / 1000)) : 0;
   const duration = `${Math.floor(remaining / 60).toString().padStart(2, '0')}:${(remaining % 60).toString().padStart(2, '0')}`;
   return <Screen>
-    <Header title="Aracınız, elinizin altında." sub="Bağlantı ve araç bilgileri tek ekranda."/>
+    <Header title="Aracınız, elinizin altında." sub="İlk aşama: Bluetooth ile kapı ve motor kontrolü."/>
     <DemoNotice/>
     <LinearGradient colors={['#263a55', '#111d30', '#0b1526']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: 26, padding: 22, paddingBottom: 16, overflow: 'hidden' }}>
       <View style={{ position: 'absolute', width: 200, height: 200, borderRadius: 100, backgroundColor: '#648cff', opacity: .09, right: -40, top: 0 }}/>

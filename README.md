@@ -4,6 +4,10 @@
 
 > Bu sürüm tamamen simülasyondur. Bluetooth taraması/eşleşmesi yapmaz, SIM808 veya SIM800L ile haberleşmez, sunucuya veya gerçek araca komut göndermez. Harita, yakıt ve akü bilgileri örnektir. Kapı/motor kontrol arayüzünün araç uyumu henüz doğrulanmamıştır.
 
+**Güncel öncelik:** İlk gerçek prototip Bluetooth üzerinden kapı kilitleme/açma ve uzaktan motor çalıştırmaya odaklanacak. GSM, SIM kart ve konum sonraki aşamaya bırakıldı. Cihaz ekranı Bluetooth/çevrimdışı demo akışını sunar; mevcut konum ekranı örnek olarak korunur. Gerçek BLE yazılımı ve araç arayüzü henüz uygulanmadı. İlk test sırası: kart modelini doğrula → araçtan bağımsız BLE testi → uyumlu kilit arayüzü → doğrulanmış uzaktan çalıştırma modülü. [Ayrıntılı bağlantı planı](docs/donanim-baglantisi.md#iş-sırası).
+
+**Başka bilgisayarda devam:** [DEVAM-NOTLARI.md](DEVAM-NOTLARI.md), kurulum komutlarını, USB/kart durumunu ve sıradaki geliştirme adımlarını içerir.
+
 <p>
   <img src="docs/screens/aracim.png" width="250" alt="Araç kontrol ana ekranı" />
   <img src="docs/screens/konum.png" width="250" alt="Örnek konum ekranı" />
@@ -46,7 +50,7 @@ npm run test:ui
 - **Aracım:** Temsili araç çizimi, kilitleme/açma, motor çalıştırma/durdurma, süre sayacı, örnek akü/yakıt ve bağlantı durumu.
 - **Konum:** Sivas merkezde açıkça işaretlenmiş örnek konum, temsili harita, yakınlaştırma ve dış haritada açma.
 - **Geçmiş:** Demo işlemleri, bağlantı değişimleri, engellenen komutlar ve filtreleme. Oturum içidir; uygulama yeniden açılınca temizlenir.
-- **Cihaz:** Bluetooth/GPRS/çevrimdışı demo seçimleri, kullanıcıdaki donanımlar ve emniyet senaryoları.
+- **Cihaz:** Bluetooth/çevrimdışı demo seçimleri, sonraya bırakılan GSM donanımları ve emniyet senaryoları.
 
 Komutlar bir onay penceresinden geçer. Çalıştırma için açık hava onayı istenir. Vites P dışında, kaput açık, park freni bırakılmış, kapılar açık/kilitsiz veya akü düşükken çalıştırma engellenir. Telemetri 30 saniyeden eskiyse yenileme istenir. Bekleyen komut 5 saniyede sona erer; bağlantı değişiminde ve demo sıfırlandığında uygulanmaz. Zamanlayıcı hareket halindeki örnek motoru durdurmaz.
 
@@ -54,7 +58,7 @@ Komutlar bir onay penceresinden geçer. Çalıştırma için açık hava onayı 
 
 | Donanım | Rol |
 | --- | --- |
-| ESP32-S3 | Bluetooth LE, cihaz yazılımı ve SIM808 ile seri haberleşme |
+| ESP32 kontrol kartı | Bluetooth LE ve cihaz yazılımı; röleli/rölesiz seçeneğin tam modeli doğrulanacak |
 | SIM808 geliştirme kartı | **2G / GPRS + GPS**; ana modem/konum kartı |
 | SIM800L | **2G / GPRS**, bağımsız GPS alıcısı yok; alternatif haberleşme kartı |
 | Korumalı otomotiv güç devresi | Gerilim darbeleri, ters kutup ve akü koruması; kart modeli/özellikleri ayrıca doğrulanacak |

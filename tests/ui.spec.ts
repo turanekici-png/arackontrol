@@ -43,9 +43,9 @@ test('motor açık hava onayıyla başlar; durdurma ve geçmiş çalışır', as
   await expect(page.getByText('Motor demo içinde durduruldu. Gerçek araca komut gönderilmedi.', { exact: true })).toBeVisible();
 });
 
-test('kaput senaryosu çalıştırmayı engeller; SIM808 ve SIM800L doğru gösterilir', async ({ page }) => {
+test('kaput senaryosu çalıştırmayı engeller; modemler sonraki aşama olarak gösterilir', async ({ page }) => {
   await page.goto('/cihaz');
-  await expect(page.getByText('SIM808 · Ana modem')).toBeVisible();
+  await expect(page.getByText('SIM808 · Sonraki aşama')).toBeVisible();
   await expect(page.getByText('SIM800L · Alternatif')).toBeVisible();
   await page.getByRole('switch', { name: 'Kaput açık', exact: true }).click();
   await page.getByRole('tab', { name: /Aracım/ }).click();
@@ -54,13 +54,13 @@ test('kaput senaryosu çalıştırmayı engeller; SIM808 ve SIM800L doğru göst
   await expect(page.getByRole('button', { name: 'Simülasyonu onayla' })).toBeDisabled();
 });
 
-test('çevrimdışı komut devre dışı; GPRS seçilince tekrar etkin', async ({ page }) => {
+test('çevrimdışı komut devre dışı; Bluetooth seçilince tekrar etkin', async ({ page }) => {
   await page.goto('/cihaz');
   await page.getByRole('radio', { name: 'Çevrimdışı', exact: true }).click();
   await page.getByRole('tab', { name: /Aracım/ }).click();
   await expect(page.getByRole('button', { name: 'Kilidi aç', exact: true })).toBeDisabled();
   await page.getByRole('tab', { name: /Cihaz/ }).click();
-  await page.getByRole('radio', { name: 'GPRS / İnternet', exact: true }).click();
+  await page.getByRole('radio', { name: 'Bluetooth', exact: true }).click();
   await page.getByRole('tab', { name: /Aracım/ }).click();
   await expect(page.getByRole('button', { name: 'Kilidi aç', exact: true })).toBeEnabled();
 });
