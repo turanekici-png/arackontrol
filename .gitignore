@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+artifacts/
+android/
+ios/
+.env*
+!.env.example
+*.tsbuildinfo
+*.jks
+*.keystore
+.DS_Store
